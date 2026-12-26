@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"  # leave no .pytest_cache folder behind
+# langchain.mcp is beta and says so on import; requirements.txt pins its version.
+filterwarnings = ["ignore::langchain_core._api.LangChainBetaWarning"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

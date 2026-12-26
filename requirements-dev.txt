@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+# anyio comes with the mcp SDK; its pytest plugin runs the async tests.
+anyio==4.16.0
+ruff==0.17.6

@@ -1,0 +1,10 @@
+# The image needs only requirements-server.txt and crate_mcp/. Keep secrets and the rest out of the build.
+.env
+.git
+.github
+.venv
+**/__pycache__
+crate_agent
+evals
+tests
+examples

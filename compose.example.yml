@@ -1,0 +1,23 @@
+# Example: the Crate MCP server over streamable HTTP, for an MCP client or the agent on this machine.
+#
+#   docker compose -f compose.example.yml up --build
+#   CRATE_MCP_URL=http://127.0.0.1:8000/mcp python -m crate_agent "what is low on stock?"
+#
+# The values come from your shell or a .env file next to this one (see .env.example).
+# If Crate runs on this machine, a container reaches it at http://host.docker.internal:8200, not localhost.
+services:
+  crate-mcp:
+    build: .
+    environment:
+      CRATE_URL: ${CRATE_URL:?set CRATE_URL}
+      CRATE_USERNAME: ${CRATE_USERNAME:?set CRATE_USERNAME}
+      CRATE_PASSWORD: ${CRATE_PASSWORD:?set CRATE_PASSWORD}
+      CRATE_ALLOW_WRITES: ${CRATE_ALLOW_WRITES:-false}
+    ports:
+      # This machine only. The server has no sign-in of its own: whoever reaches the port
+      # can use the tools as the Crate account above.
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

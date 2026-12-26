@@ -1,0 +1,9 @@
+# The server, plus what the agent and the eval need.
+-r requirements-server.txt
+# The [mcp] extra brings FastMCP, the MCP client that langchain.mcp (beta) is built on.
+langchain[mcp]==1.7.1
+fastmcp==4.2.11
+langchain-core==1.9.6
+langgraph==1.3.6
+langchain-anthropic==1.9.3
+langsmith==0.18.3
