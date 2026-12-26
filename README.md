@@ -148,7 +148,7 @@ docker compose -f compose.example.yml up --build
 
 ## Status
 
-What has been run, on 2026-12-26, on one machine (macOS, Python 3.12):
+What has been run, on 2026-12-26:
 
 - `ruff check .` and the offline tests pass.
 - The integration test passes against a local Crate (commit `bdd17e9`, SQLite, fresh sample data), started without
@@ -157,14 +157,17 @@ What has been run, on 2026-12-26, on one machine (macOS, Python 3.12):
 - By hand against the same Crate: the server over stdio and over streamable HTTP with the SDK's own client, and the
   agent's whole path (tools loaded over stdio and over HTTP, the approval question, an approved write, a refused
   write) with a scripted model in place of Claude.
+- With Docker on one Mac: Crate from its `docker-compose.yml` (PostgreSQL) and this server from `compose.example.yml`.
+  The integration test and the agent's whole path pass, with the same scripted model.
+- On AWS: Crate's published images, this server and the agent in containers on one temporary ARM server, and the agent
+  on a laptop using the server on AWS through an SSH tunnel. Same path, same results, same scripted model. The AWS
+  resources were deleted afterwards; nothing is deployed.
 
 What has **not** been run:
 
 - **No real model.** The agent has never been run with Claude, so its answers and its system prompt are untested.
 - **No LangSmith.** No trace, dataset or experiment has been sent. `evals/run_eval.py` has only been run with a
   scripted model and nothing uploaded, so there are no evaluation results yet.
-- **No Docker.** The `Dockerfile` and `compose.example.yml` have been read, not built or started.
-- **No CI run.** The GitHub Actions workflow has not run on GitHub.
 - **No desktop MCP client.** The JSON settings above are the usual form, not a tested setup.
 
 Two library notes: `langchain.mcp` (LangChain's MCP adapter) is marked beta, and so is the `upload_runs` option that
